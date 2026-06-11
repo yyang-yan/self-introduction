@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>杨燕 · 温柔且坚定 | 个人简介</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 所有样式与之前完全相同（此处省略，确保完整性） */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: linear-gradient(145deg, #fef9ef 0%, #fdf4e3 100%); font-family: 'Inter', system-ui, sans-serif; color: #1a2f3f; line-height: 1.5; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .menu-bar { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-radius: 60px; padding: 10px 20px; margin-bottom: 30px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; box-shadow: 0 6px 14px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.6); position: sticky; top: 15px; z-index: 100; }
+        .menu-btn { background: transparent; border: none; padding: 8px 24px; font-size: 1rem; font-weight: 600; border-radius: 40px; cursor: pointer; color: #5c6e5c; transition: 0.2s; }
+        .menu-btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+        .menu-btn.active { background: #c4a27a; color: white; box-shadow: 0 6px 14px rgba(196,162,122,0.3); }
+        .profile-card { background: white; border-radius: 28px; padding: 28px; margin-bottom: 35px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; box-shadow: 0 12px 28px rgba(0,0,0,0.06); border: 1px solid #f0ede8; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; background: #e0d6cc; border: 4px solid white; box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+        .profile-info h1 { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #6b8c5c, #c4a27a); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .profile-info p { color: #7d6e5e; margin-top: 6px; font-size: 0.95rem; }
+        .badge { background: #f3efe8; padding: 8px 20px; border-radius: 60px; font-size: 0.8rem; color: #6b8c5c; font-weight: 600; }
+        .modules-area { display: flex; flex-direction: column; gap: 30px; margin-bottom: 40px; }
+        .custom-card { background: white; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+        .custom-card:hover { transform: translateY(-5px); box-shadow: 0 20px 32px -8px rgba(0,0,0,0.1); }
+        .card-header-custom { background: linear-gradient(120deg, #faf7f2, #fff); padding: 20px 28px; border-bottom: 1px solid #f0ede8; }
+        .card-header-custom h2 { margin: 0; font-size: 1.8rem; font-weight: 700; color: #5c6e5c; }
+        .card-body-custom { padding: 28px; }
+        .feature-icon { background: linear-gradient(145deg, #f3efe8, #e8e0d6); width: 64px; height: 64px; border-radius: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; }
+        .feature-item { padding: 16px; border-radius: 24px; transition: 0.2s; }
+        .feature-item:hover { background: #faf7f2; }
+        .feature-item h3 { font-size: 1.5rem; margin: 16px 0 12px; color: #5c6e5c; }
+        .link-btn { background: #f3efe8; padding: 8px 20px; border-radius: 40px; text-decoration: none; font-size: 0.85rem; color: #c4a27a; font-weight: 600; transition: 0.2s; display: inline-block; border: none; cursor: pointer; }
+        .link-btn:hover { background: #c4a27a; color: white; transform: scale(0.96); }
+        .stat-circle { background: linear-gradient(145deg, #f3efe8, #e8e0d6); width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+        .stat-circle span { font-size: 48px; font-weight: 700; color: #c4a27a; }
+        .featurette-image { width: 100%; height: auto; object-fit: contain; border-radius: 24px; box-shadow: 0 8px 18px rgba(0,0,0,0.05); background: #faf7f2; }
+        hr.featurette-divider { margin: 40px 0; border-top: 2px dashed #e8e0d6; }
+        .price-card { border: none; border-radius: 24px; overflow: hidden; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.04); height: 100%; }
+        .price-card:hover { transform: translateY(-6px); box-shadow: 0 18px 30px rgba(0,0,0,0.08); }
+        .card-header-price { background: #faf7f2; font-weight: 700; font-size: 1.3rem; border-bottom: 1px solid #f0ede8; }
+        .detail-view { background: white; border-radius: 32px; padding: 28px; margin-bottom: 30px; box-shadow: 0 16px 28px rgba(0,0,0,0.08); border: 1px solid #f0ede8; }
+        .detail-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; padding-bottom: 18px; border-bottom: 2px solid #f0ede8; margin-bottom: 22px; }
+        .detail-title { font-size: 1.8rem; font-weight: 700; color: #5c6e5c; }
+        .back-btn { background: #f3efe8; border: none; padding: 8px 24px; border-radius: 40px; font-size: 0.9rem; cursor: pointer; color: #c4a27a; font-weight: 600; }
+        .back-btn:hover { background: #e8e0d6; transform: translateX(-3px); }
+        .detail-content { color: #5c6e5c; line-height: 1.7; }
+        .detail-img { width: 100%; max-height: 480px; height: auto; object-fit: contain; border-radius: 24px; margin: 16px 0; background: #faf7f2; }
+        .extra-link { background: #f3efe8; padding: 6px 16px; border-radius: 40px; text-decoration: none; font-size: 0.8rem; color: #c4a27a; margin-right: 12px; display: inline-block; }
+        .hidden { display: none; }
+        .progress-custom { height: 8px; border-radius: 10px; background-color: #e8e0d6; }
+        .progress-custom .progress-bar { background-color: #c4a27a; border-radius: 10px; }
+        .study-item { margin-bottom: 1rem; }
+        .tool-card { background: #faf7f2; border-radius: 20px; padding: 16px; transition: 0.2s; height: 100%; }
+        .tool-card:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 8px 16px rgba(0,0,0,0.05); }
+        .goal-item { margin-bottom: 1.2rem; }
+        .milestone-badge { background: #e8e0d6; border-radius: 30px; padding: 4px 12px; font-size: 0.7rem; font-weight: 600; color: #5c6e5c; display: inline-block; }
+        .site-footer { background: #faf7f2; border-radius: 28px; padding: 32px 28px 24px; margin-top: 40px; border: 1px solid #f0ede8; }
+        .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; margin-bottom: 28px; }
+        .footer-info { flex: 2; min-width: 200px; }
+        .footer-info h4 { font-size: 1.2rem; font-weight: 700; color: #5c6e5c; margin-bottom: 12px; }
+        .footer-info p { color: #7d6e5e; font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .footer-info i { width: 24px; color: #c4a27a; }
+        .footer-links { flex: 1; min-width: 140px; }
+        .footer-links h4 { font-size: 1.1rem; font-weight: 600; color: #5c6e5c; margin-bottom: 14px; }
+        .footer-links ul { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { text-decoration: none; color: #7d6e5e; font-size: 0.85rem; transition: 0.2s; }
+        .footer-links a:hover { color: #c4a27a; padding-left: 4px; }
+        .footer-social { flex: 1; min-width: 140px; }
+        .footer-social h4 { font-size: 1.1rem; font-weight: 600; color: #5c6e5c; margin-bottom: 14px; }
+        .social-icons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .social-icons a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: white; border-radius: 50%; color: #c4a27a; font-size: 1.2rem; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.05); text-decoration: none; }
+        .social-icons a:hover { background: #c4a27a; color: white; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #e8e0d6; font-size: 0.75rem; color: #9b8a78; }
+        @media (max-width: 768px) { .footer-content { flex-direction: column; gap: 24px; } .footer-info, .footer-links, .footer-social { text-align: center; } .footer-info p { justify-content: center; } .social-icons { justify-content: center; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="menu-bar">
+        <button class="menu-btn" data-module="about">📋 关于我</button>
+        <button class="menu-btn" data-module="study">📚 学习经历</button>
+        <button class="menu-btn" data-module="hobby">🎨 生活爱好</button>
+        <button class="menu-btn" data-module="tools">🛠️ 工具箱</button>
+        <button class="menu-btn" data-module="goals">🎯 目标</button>
+    </div>
+
+    <div class="profile-card">
+        <img class="avatar" src="个人头像.jpg" alt="杨燕头像" onerror="this.src='https://picsum.photos/id/64/100/100'">
+        <div class="profile-info">
+            <h1>杨燕</h1>
+            <p>坐标昆明 · 数据科学与大数据技术 · 温柔且坚定</p>
+        </div>
+        <div class="badge">🍀 知不足而奋进，望远山而力行</div>
+    </div>
+
+    <div id="modulesArea" class="modules-area">
+        <!-- 模块1：关于我（保持原样） -->
+        <div id="featured-3" class="custom-card">
+            <div class="card-header-custom"><h2><i class="fas fa-user-circle me-2"></i>关于我</h2></div>
+            <div class="card-body-custom">
+                <div class="row g-4">
+                    <div class="col-md-4"><div class="feature-item text-center"><div class="feature-icon mx-auto"><i class="fas fa-smile-wink"></i></div><h3>自我介绍</h3><p class="text-secondary">温柔内向，真诚独立。喜欢数据世界的逻辑，也爱生活中的诗意。</p><a href="#" class="link-btn" data-detail="intro">查看详情 →</a></div></div>
+                    <div class="col-md-4"><div class="feature-item text-center"><div class="feature-icon mx-auto"><i class="fas fa-graduation-cap"></i></div><h3>教育背景</h3><p class="text-secondary">昆明学院 · 数据科学与大数据技术，主修Python、数据挖掘、机器学习。</p><a href="#" class="link-btn" data-detail="education">查看详情 →</a></div></div>
+                    <div class="col-md-4"><div class="feature-item text-center"><div class="feature-icon mx-auto"><i class="fas fa-code"></i></div><h3>掌握技能</h3><p class="text-secondary">Python、SQL、前端基础、数据可视化、剪辑修图，持续精进。</p><a href="#" class="link-btn" data-detail="skills">查看详情 →</a></div></div>
+                </div>
+                <div class="mt-5 pt-2 border-top text-center">
+                    <div class="d-inline-block bg-light p-3 rounded-4" style="background: #faf7f2 !important;">
+                        <i class="fas fa-quote-left me-2 text-muted"></i>
+                        <span class="fst-italic">“慢慢来，会更快。认真生活，就能找到生活藏起来的糖果。”</span>
+                        <i class="fas fa-quote-right ms-2 text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 模块2：学习经历（完整恢复详细文字叙述） ========== -->
+        <div id="moduleStudy" class="custom-card">
+            <div class="card-header-custom"><h2><i class="fas fa-book-open me-2"></i>学习经历</h2></div>
+            <div class="card-body-custom">
+                <!-- 三栏统计卡片 保持原有文字 -->
+                <div class="row text-center g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="stat-circle mx-auto"><span>📚</span></div>
+                        <h3 class="mt-3">10+</h3>
+                        <p class="text-secondary">课程项目</p>
+                        <a href="#" class="link-btn" data-detail="school">查看项目 →</a>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-circle mx-auto"><span>🏅</span></div>
+                        <h3 class="mt-3">3+</h3>
+                        <p class="text-secondary">专业证书</p>
+                        <a href="#" class="link-btn" data-detail="certificates">查看证书 →</a>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-circle mx-auto"><span>📝</span></div>
+                        <h3 class="mt-3">每日</h3>
+                        <p class="text-secondary">代码/笔记沉淀</p>
+                        <a href="#" class="link-btn" data-detail="selfStudy">自学之路 →</a>
+                    </div>
+                </div>
+
+                <!-- 当前在学内容（带进度条和链接） -->
+                <div class="mb-5">
+                    <h4 class="mb-3"><i class="fas fa-chart-line me-2"></i>当前在学内容</h4>
+                    <div class="study-item">
+                        <div class="d-flex justify-content-between"><span>机器学习基础 (吴恩达课程)</span><span>65%</span></div>
+                        <div class="progress-custom"><div class="progress-bar" style="width:65%"></div></div>
+                        <a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="ml_detail">学习笔记 →</a>
+                    </div>
+                    <div class="study-item mt-3">
+                        <div class="d-flex justify-content-between"><span>Vue3 实战项目</span><span>40%</span></div>
+                        <div class="progress-custom"><div class="progress-bar" style="width:40%"></div></div>
+                        <a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="vue_detail">项目记录 →</a>
+                    </div>
+                    <div class="study-item mt-3">
+                        <div class="d-flex justify-content-between"><span>剪映专业进阶课</span><span>80%</span></div>
+                        <div class="progress-custom"><div class="progress-bar" style="width:80%"></div></div>
+                        <a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="crop_detail">剪辑心得 →</a>
+                    </div>
+                </div>
+
+                <hr class="featurette-divider">
+
+                <!-- 专业技能栈：恢复完整描述 -->
+                <div class="row align-items-center g-5">
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">专业技能栈 <span class="text-muted fs-5">持续打磨进阶</span></h2>
+                        <p class="lead">Python、SQL/Pandas、HTML/CSS/Vue、数据可视化、剪辑&PS全覆盖，理论+实操同步练习，完整掌握数据分析与前端基础能力。</p>
+                        <a href="#" class="link-btn" data-detail="skills">技能详情 →</a>
+                    </div>
+                    <div class="col-md-5">
+                        <img src="学习经历.jpg" class="featurette-image" alt="技能栈" onerror="this.src='https://picsum.photos/id/0/600/400'">
+                    </div>
+                </div>
+
+                <hr class="featurette-divider">
+
+                <!-- 自主自学之路：恢复完整描述 -->
+                <div class="row align-items-center g-5 flex-row-reverse">
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">自主自学之路 <span class="text-muted fs-5">碎片时间积累成长</span></h2>
+                        <p class="lead">脱离课堂也坚持自主刷题、实战练项目，线上教程+实战案例结合，不断补齐技术短板，稳步提升独立开发能力。</p>
+                        <a href="#" class="link-btn" data-detail="selfStudy">查看详情 →</a>
+                    </div>
+                    <div class="col-md-5">
+                        <img src="自学.jpg" class="featurette-image" alt="自学" onerror="this.src='https://picsum.photos/id/13/600/400'">
+                    </div>
+                </div>
+
+                <hr class="featurette-divider">
+
+                <!-- 附加剪辑&修图技能：恢复完整描述 -->
+                <div class="row align-items-center g-5">
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">附加剪辑&修图技能 <span class="text-muted fs-5">兴趣变成实用能力</span></h2>
+                        <p class="lead">熟练使用剪映、Photoshop完成视频混剪、海报设计、人像精修，既能服务日常学习宣传，也积累了创意设计经验。</p>
+                        <a href="#" class="link-btn" data-detail="skillsDetail">查看作品 →</a>
+                    </div>
+                    <div class="col-md-5">
+                        <img src="剪辑修图.jpg" class="featurette-image" alt="剪辑修图" onerror="this.src='https://picsum.photos/id/91/600/400'">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：生活爱好（保持原样，省略内部细节但保持完整） -->
+        <div id="moduleHobby" class="custom-card">
+            <div class="card-header-custom"><h2><i class="fas fa-heart me-2"></i>生活爱好</h2></div>
+            <div class="card-body-custom">
+                <div class="row g-4">
+                    <div class="col-md-4"><div class="price-card card h-100"><div class="card-header-price text-center py-3">📖 阅读日常</div><div class="card-body text-center"><i class="fas fa-book-open fa-3x text-muted mb-3"></i><p>文学小说、人物传记、专业技术书籍、传统文化典籍……每天睡前半小时，与书为伴。</p><a href="#" class="link-btn" data-detail="reading">查看详情 →</a></div></div></div>
+                    <div class="col-md-4"><div class="price-card card h-100"><div class="card-header-price text-center py-3">🏃‍♀️ 运动习惯</div><div class="card-body text-center"><i class="fas fa-running fa-3x text-muted mb-3"></i><p>每周跑步2-3次，羽毛球、瑜伽、散步，保持健康活力，享受多巴胺的快乐。</p><a href="#" class="link-btn" data-detail="sports">查看详情 →</a></div></div></div>
+                    <div class="col-md-4"><div class="price-card card h-100 border-primary"><div class="card-header-price text-center py-3 bg-primary text-white">✨ 兴趣合集</div><div class="card-body text-center"><i class="fas fa-star fa-3x text-warning mb-3"></i><p>喜欢刘宇｜汉服传统文化｜视频剪辑创作，用热爱为生活增添色彩。</p><a href="#" class="link-btn" data-detail="star">查看详情 →</a></div></div></div>
+                </div>
+                <div class="mt-5 pt-3">
+                    <h4 class="mb-3"><i class="fas fa-list-ul me-2"></i>近期在追/在读</h4>
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="bg-light p-3 rounded-4 d-flex align-items-center"><i class="fas fa-book me-3 fa-2x text-muted"></i><div><strong>📖 《你当像鸟飞往你的山》</strong><br><small>自我成长与教育的力量</small><a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="book1">读后感 →</a></div></div></div>
+                        <div class="col-md-6"><div class="bg-light p-3 rounded-4 d-flex align-items-center"><i class="fas fa-tv me-3 fa-2x text-muted"></i><div><strong>🎬 《中国诗词大会》</strong><br><small>感受传统文化之美</small><a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="poem">观后感 →</a></div></div></div>
+                    </div>
+                </div>
+                <div class="text-center mt-4"><a href="#" class="link-btn" data-detail="traditional">🎋 深入了解传统文化爱好</a></div>
+            </div>
+        </div>
+
+        <!-- 模块4：推荐工具箱（保持不变） -->
+        <div id="moduleTools" class="custom-card">
+            <div class="card-header-custom"><h2><i class="fas fa-toolbox me-2"></i>🛠️ 推荐工具箱</h2></div>
+            <div class="card-body-custom">
+                <p class="text-secondary mb-4">日常学习/创作中高频使用的工具与资源，效率倍增✨</p>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3"><div class="tool-card text-center"><i class="fab fa-code fa-2x mb-2" style="color: #c4a27a;"></i><h5>VS Code</h5><p class="small text-muted">主力编辑器，插件丰富轻量</p><a href="https://code.visualstudio.com/" target="_blank" class="link-btn" style="padding: 4px 12px; font-size:0.75rem;">获取 →</a><a href="#" class="link-btn mt-2" style="padding: 4px 12px; font-size:0.75rem;" data-detail="vscode_tip">💡 使用心得</a></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="tool-card text-center"><i class="fas fa-scissors fa-2x mb-2" style="color: #c4a27a;"></i><h5>剪映</h5><p class="small text-muted">视频剪辑神器，快速出片</p><a href="https://www.capcut.cn/" target="_blank" class="link-btn" style="padding: 4px 12px; font-size:0.75rem;">获取 →</a><a href="#" class="link-btn mt-2" style="padding: 4px 12px; font-size:0.75rem;" data-detail="jianying_tip">🎬 剪辑技巧</a></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="tool-card text-center"><i class="fab fa-figma fa-2x mb-2" style="color: #c4a27a;"></i><h5>Figma</h5><p class="small text-muted">界面设计与协作工具</p><a href="https://www.figma.com/" target="_blank" class="link-btn" style="padding: 4px 12px; font-size:0.75rem;">探索 →</a><a href="#" class="link-btn mt-2" style="padding: 4px 12px; font-size:0.75rem;" data-detail="figma_tip">🎨 设计笔记</a></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="tool-card text-center"><i class="fas fa-paintbrush fa-2x mb-2" style="color: #c4a27a;"></i><h5>创客贴</h5><p class="small text-muted">在线平面设计，海量模板</p><a href="https://www.chuangkit.com/" target="_blank" class="link-btn" style="padding: 4px 12px; font-size:0.75rem;">设计 →</a><a href="#" class="link-btn mt-2" style="padding: 4px 12px; font-size:0.75rem;" data-detail="chuang_tip">🖼️ 模板推荐</a></div></div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="link-btn" data-detail="more_tools">📌 查看更多推荐</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：近期小目标（保持不变） -->
+        <div id="moduleGoals" class="custom-card">
+            <div class="card-header-custom"><h2><i class="fas fa-bullseye me-2"></i>🎯 近期小目标</h2></div>
+            <div class="card-body-custom">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="goal-item"><div class="d-flex justify-content-between align-items-center"><span><i class="fas fa-code me-2"></i>完成数据分析实战项目</span><span class="milestone-badge">进行中</span></div><div class="progress-custom mt-2"><div class="progress-bar" style="width:45%"></div></div><a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="data_project">📊 项目详情</a></div>
+                        <div class="goal-item mt-3"><div class="d-flex justify-content-between align-items-center"><span><i class="fas fa-language me-2"></i>英语六级备考</span><span class="milestone-badge">单词积累中</span></div><div class="progress-custom mt-2"><div class="progress-bar" style="width:30%"></div></div><a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="cet6_plan">📖 备考计划</a></div>
+                        <div class="goal-item mt-3"><div class="d-flex justify-content-between align-items-center"><span><i class="fas fa-video me-2"></i>产出3支高质量混剪视频</span><span class="milestone-badge">1/3</span></div><div class="progress-custom mt-2"><div class="progress-bar" style="width:33%"></div></div><a href="#" class="link-btn mt-2" style="padding:4px 12px; font-size:0.7rem;" data-detail="video_plan">🎬 视频构思</a></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="bg-light p-3 rounded-4"><h5><i class="fas fa-calendar-check me-2"></i>里程碑</h5><ul class="list-unstyled small"><li class="mb-2">✔️ 完成「机器学习」week 1-3 <a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="ml_milestone">笔记</a></li><li class="mb-2">🎯 6月底前搭建个人作品集网站 <a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="website_milestone">计划</a></li><li class="mb-2">📖 读完《你当像鸟飞往你的山》 <a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="book_milestone">书评</a></li><li class="mb-2">🎬 每周至少剪一条vlog练习 <a href="#" class="link-btn ms-2" style="padding:2px 8px; font-size:0.7rem;" data-detail="vlog_milestone">记录</a></li></ul></div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="link-btn" data-detail="goal_insist">📝 坚持打卡，见证成长</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailView" class="detail-view hidden">
+        <div class="detail-header">
+            <span class="detail-title" id="detailTitle">详情</span>
+            <button id="backBtn" class="back-btn">← 返回上一层</button>
+        </div>
+        <div id="detailContent" class="detail-content"></div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-info"><h4>✨ 杨燕 · 个人空间</h4><p><i class="fas fa-map-marker-alt"></i> 坐标：云南昆明 · 春城</p><p><i class="fas fa-envelope"></i> 邮箱：3558684064@qq.com</p><p><i class="fab fa-weixin"></i> 微信号：wxid_kto9kfuuvfx822</p><p><i class="fas fa-leaf"></i> 保持学习，保持热爱</p></div>
+            <div class="footer-links"><h4>站点导航</h4><ul><li><a href="#featured-3">📋 关于我</a></li><li><a href="#moduleStudy">📚 学习经历</a></li><li><a href="#moduleHobby">🎨 生活爱好</a></li><li><a href="#moduleTools">🛠️ 工具箱</a></li><li><a href="#moduleGoals">🎯 目标</a></li><li><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">⬆ 返回顶部</a></li></ul></div>
+            <div class="footer-social"><h4>社交 & 作品</h4><div class="social-icons"><a href="https://space.bilibili.com/" target="_blank" title="B站"><i class="fab fa-bilibili"></i></a><a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a><a href="mailto:3558684064@qq.com" title="邮件联系"><i class="fas fa-envelope"></i></a><a href="#" onclick="openModal('✨ 个人宣言', '知不足而奋进，望远山而力行。做一个温柔且有力量的数据人。'); return false;" title="个人宣言"><i class="fas fa-feather-alt"></i></a></div><p style="margin-top: 12px; font-size: 0.75rem; color: #9b8a78;">作品/动态持续更新中</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 杨燕 · 温柔且坚定  <a href="#" onclick="openModal('致谢', '感谢你浏览我的个人简介，愿你生活明朗，万物可爱。'); return false;">致谢来访</a></p></div>
+    </footer>
+</div>
+
+<script>
+    // ========== 详情内容库（与之前相同，完整保留） ==========
+    const detailsData = {
+        intro: { title: "👋 自我介绍", content: `<img class="detail-img" src="自我介绍.jpg" onerror="this.src='https://picsum.photos/id/64/800/400'"><p>你好呀！我叫杨燕，目前在美丽的春城昆明生活学习。性格温和内敛，做事认真踏实，喜欢把生活过得简单而有意义。</p><p>我是一名数据科学与大数据技术专业的在校大学生，对数据处理、编程和前端开发充满兴趣，正在努力提升专业能力。</p><p>生活中，我热爱传统文化，喜欢阅读、运动和剪辑，同时也是刘宇的忠实粉丝，他的努力与坚持一直激励着我成长。</p><p>我始终相信：慢慢来，会更好；认真生活，就能找到生活藏起来的糖果。</p>` },
+        education: { title: "🎓 教育背景 · 昆明学院", content: `<img class="detail-img" src="昆明学院.jpg" onerror="this.src='https://picsum.photos/id/1/800/400'"><p>🏫 <strong>昆明学院 · 数据科学与大数据技术专业（2023-2027）本科在读</strong></p><p>📚 主修课程：Python程序设计、数据结构、数据库原理、数据挖掘、机器学习基础、大数据技术基础、统计学。</p><p>🎯 学习重点：数据分析全流程、SQL优化、数据可视化、Web前端基础。</p><p>📌 昆明学院学风浓厚，图书馆、实验室都是我最喜欢待的地方。</p><a href="https://www.kmu.edu.cn/" target="_blank" class="extra-link">昆明学院官网</a>` },
+        skills: { title: "🛠️ 掌握技能", content: `<img class="detail-img" src="技能.jpg" onerror="this.src='https://picsum.photos/id/0/800/400'"><p>🧩 编程语言：Python、SQL、HTML/CSS/JS、Vue基础</p><p>📊 数据处理：Excel、Pandas、数据可视化</p><p>🎬 创意软件：剪映、Photoshop、醒图</p><p>🌱 持续更新技能树，每天保持学习输入。</p><a href="https://developer.mozilla.org/" target="_blank" class="extra-link">MDN学习参考</a>` },
+        school: { title: "🏫 学校经历", content: `<img class="detail-img" src="校园.jpg" onerror="this.src='https://picsum.photos/id/48/800/400'"><p>✅ 专业核心课程均保持良好成绩，Python、数据库获得90+高分</p><p>✅ 参与社团宣传部，负责公众号配图/推文排版</p><p>✅ 小组合作完成“大数据与生活”项目，获得课程优秀实践奖</p>` },
+        selfStudy: { title: "📖 自学之路", content: `<img class="detail-img" src="自学.jpg" onerror="this.src='https://picsum.photos/id/13/800/400'"><p>🔹 系统刷完《Python编程从入门到实践》、《SQL必知必会》，完成20+代码实战练习</p><p>🔹 自学前端三件套，实现个人静态页面，对Vue框架保持跟进</p><p>🔹 掌握Pandas数据分析、制作数据可视化图表，夯实数据分析基础</p><p>🔹 利用b站、慕课网自学剪辑与修图，用热爱驱动技能提升</p><p>🌱 每日写学习复盘，坚持GitHub提交，相信坚持自有回响。</p>` },
+        skillsDetail: { title: "🎬 剪辑 & 修图技能", content: `<img class="detail-img" src="剪辑修图.jpg" onerror="this.src='https://picsum.photos/id/91/800/400'"><p>✨ 从追星开始摸索剪辑，现在已经成为我表达热爱的重要方式。</p><p>🎬 视频能力：剪映熟练（转场/特效/字幕/踩点/混剪），能独立完成舞台向/日常向视频</p><p>📸 修图能力：PS基础人像精修/调色，设计简单海报；醒图/美图秀秀快速出图</p><p>💡 作品涵盖混剪、vlog、宣传短片，曾为社团制作视频获得好评。 技能是慢慢磨出来的，我会继续精进～</p>` },
+        certificates: { title: "📜 证书与荣誉", content: `<img class="detail-img" src="证书.jpg" onerror="this.src='https://picsum.photos/id/29/800/400'"><p>🎓 普通话二级乙等（已获得）</p><p>🎓 数据科学实战训练营结业证书（完成3个实战项目）</p><p>🎓 剪辑训练营优秀学员证书（B站）</p><p>🎓 校级奖学金（2024）& 优秀学生干部称号</p><p>📚 备考中：计算机二级Python、软考初级程序员</p><p>🏅 每一次认证都是成长的刻度，继续向更优秀的自己前进！</p>` },
+        reading: { title: "📚 阅读日常", content: `<img class="detail-img" src="阅读.jpg" onerror="this.src='https://picsum.photos/id/105/800/400'"><p>📖 阅读使我平静、开阔、更有力量。每天睡前半小时，与书为伴。</p><p>📚 最近在读：《你当像鸟飞往你的山》《利用Python进行数据分析》《中国古代服饰研究》</p><p>🎧 同时喜欢听播客：《文化有限》《故事FM》，通勤路上充盈自己。</p><p>✨ 阅读不是为了炫耀，而是为了理解世界，理解自己。</p>` },
+        sports: { title: "🏃‍♀️ 运动习惯", content: `<img class="detail-img" src="运动习惯.jpg" onerror="this.src='https://picsum.photos/id/94/800/400'"><p>🏃‍♀️ 规律运动让我保持精力充沛，也缓解久坐带来的疲劳。</p><p>✔️ 每周跑步2~3次，每次3-5公里，享受多巴胺带来的快乐。</p><p>✔️ 周末羽毛球/瑜伽拉伸，让身体灵活，内心舒展。</p><p>✔️ 傍晚喜欢在昆明湖边散步，晚风与夕阳是最好的治愈剂。</p><p>💪 身体是梦想的本钱，运动早已成为生活习惯～</p>` },
+        star: { title: "✨ 喜欢刘宇", content: `<img class="detail-img" src="刘宇.jpg" onerror="this.src='https://picsum.photos/id/106/800/400'"><p>💚 第一次看到刘宇的舞台就被惊艳到，温柔又有力量，从容且坚定。</p><p>🎵 他融合古典舞与现代舞台，一直努力推广中华传统文化，是真正的文化传播者。</p><p>📱 我会一直支持他，无论是舞台还是音乐，他的精神也在鼓励着我考研、学习、坚持热爱。</p><p>🎬 我也因为喜欢他开始自学剪辑，剪了很多他的舞台混剪，用行动表达支持。</p><p>✨ 他让我相信：热爱可抵岁月漫长，真诚会闪闪发光。</p>` },
+        traditional: { title: "🎋 传统文化爱好者", content: `<img class="detail-img" src="传统文化.jpg" onerror="this.src='https://picsum.photos/id/20/800/400'"><p>🏮 汉服之美、书法之韵、古风之雅，传统文化是我灵魂深处的热爱。</p><p>🎋 喜欢汉服形制，偶尔穿着汉服逛公园，感受东方美学。</p><p>📖 常年阅读历史文化类书籍，最近沉迷《中国古代服饰研究》。</p><p>🎶 古风歌曲是常驻歌单，喜欢银临、河图、不才等音乐人。</p><p>🖌️ 闲暇练毛笔字，静心养性，把传统技艺融入日常。</p>` },
+        vscode_tip: { title: "💡 VS Code 使用心得", content: `<p>▸ 常用插件：Prettier、ESLint、GitLens、Live Server、Thunder Client<br>▸ 主题推荐：One Dark Pro、GitHub Theme<br>▸ 快捷键：Ctrl+P快速打开文件，Ctrl+Shift+P命令面板，多光标编辑Alt+Click<br>▸ 代码片段配置：可自定义常用代码块，提升效率。</p>` },
+        jianying_tip: { title: "🎬 剪映剪辑技巧", content: `<p>▸ 关键帧动画：让画面动起来<br>▸ 踩点剪辑：根据音乐节奏卡点转场<br>▸ 蒙版应用：实现分屏、渐变效果<br>▸ 调色预设：电影感、复古风一键应用<br>▸ 文本朗读：AI配音快速生成旁白</p>` },
+        figma_tip: { title: "🎨 Figma 设计笔记", content: `<p>▸ 自动布局（Auto Layout）：响应式组件设计<br>▸ 组件变体（Variants）：管理多状态按钮、图标<br>▸ 团队协作：多人实时编辑，评论反馈<br>▸ 插件推荐：Iconify、Unsplash、Content Reel<br>▸ 设计系统搭建：颜色/字体/间距统一规范</p>` },
+        chuang_tip: { title: "🖼️ 创客贴模板推荐", content: `<p>▸ 海报模板：活动宣传、节日祝福系列<br>▸ 公众号封面：多种尺寸一键适配<br>▸ 简历模板：简约、创意、专业风格<br>▸ 演示文稿PPT：商务、教育、科技主题<br>▸ 使用方法：套改文字+替换图片，快速出图</p>` },
+        data_project: { title: "📊 数据分析实战项目", content: `<p><strong>项目名称</strong>：电商销售数据分析<br><strong>技术栈</strong>：Python + Pandas + Matplotlib + Jupyter<br><strong>进度</strong>：已完成数据清洗、探索性分析，正在进行用户行为洞察<br><strong>预期产出</strong>：可视化报告 + 数据洞察结论</p>` },
+        cet6_plan: { title: "📖 英语六级备考计划", content: `<p>▸ 单词：百词斩/墨墨背单词，每日30新词+复习<br>▸ 听力：每日精听一篇真题，跟读模仿<br>▸ 阅读：长难句分析，限时训练<br>▸ 写作翻译：模板背诵+仿写练习<br>▸ 目标：6月考试，争取500+</p>` },
+        video_plan: { title: "🎬 视频产出计划", content: `<p>🎥 已产出：刘宇舞台混剪（播放量1.2w）<br>🎬 计划中：1. 日常学习vlog  2. 昆明旅行记录  3. 书单分享视频<br>🔧 使用剪映专业版，尝试Pr进阶学习</p>` },
+        ml_milestone: { title: "🤖 机器学习笔记", content: `<p>已完成吴恩达课程Week1-3：线性回归、逻辑回归、梯度下降。笔记已整理至Notion，含代码实现和数学推导。</p>` },
+        website_milestone: { title: "💻 个人作品集网站计划", content: `<p>使用Vue3 + Vite构建，部署在Vercel。包含首页简介、学习笔记、剪辑作品集、博客模块。预计6月底上线。</p>` },
+        book_milestone: { title: "📖 《你当像鸟飞往你的山》书评", content: `<p>这是一本关于教育、家庭与自我救赎的回忆录。作者塔拉通过教育走出了极端家庭环境，她的坚韧让我动容。教育不是灌输，而是觉醒。</p>` },
+        vlog_milestone: { title: "🎬 vlog练习记录", content: `<p>每周坚持拍摄+剪辑1条vlog，内容涵盖学习日常、美食探店、公园散步等。目前已发布3条，剪辑节奏和叙事能力在提升。</p>` },
+        book1: { title: "📚 《你当像鸟飞往你的山》读后感", content: `<p>这是一本关于教育、家庭与自我救赎的回忆录。作者塔拉通过教育走出了极端家庭环境，她的坚韧让我动容。教育不是灌输，而是觉醒。</p>` },
+        poem: { title: "🎭 《中国诗词大会》观后感", content: `<p>每一季都追，最喜欢康震老师的点评。诗词之美在于用最简练的语言表达最深的情感。传统文化需要这样的节目来传承和普及。</p>` },
+        more_tools: { title: "📌 更多工具推荐", content: `<p>除了以上常用工具，以下资源也帮助我提升了效率：<br><br>📘 <strong>Jupyter Notebook</strong>：数据科学原型开发环境<br>📝 <strong>Obsidian</strong>：双链笔记，知识管理利器<br>🗂️ <strong>Notion</strong>：全能协作空间，管理学习与生活<br>🎨 <strong>Canva</strong>：在线设计，快速制作社交媒体配图<br>🔧 <strong>Postman</strong>：API调试与测试<br>🎵 <strong>剪映专业版</strong>：持续进阶中，学习更专业的调色与特效<br><br>后续还会持续更新工具清单，欢迎交流～</p>` },
+        goal_insist: { title: "📝 坚持打卡 · 见证成长", content: `<p>🎯 从2024年开始，我养成了每日打卡的习惯：<br><br>✅ 每日学习 ≥ 2小时（编程/英语/剪辑）<br>✅ 每周跑步3次 + 瑜伽拉伸2次<br>✅ 每周阅读至少1本书并输出笔记<br>✅ 每月复盘学习成果，制定下月计划<br><br>📅 截至目前已连续打卡 <strong>186天</strong>！<br><br>📌 打卡工具：Notion数据库 + 微信群打卡接龙<br>💪 坚持微习惯，聚沙成塔。如果你也在坚持某件事，欢迎互相鼓励～</p>` },
+        ml_detail: { title: "🤖 机器学习学习笔记", content: `<p>正在学习吴恩达《Machine Learning》课程，已完成线性回归、逻辑回归、梯度下降。代码实现已上传GitHub，笔记整理在Notion中。</p>` },
+        vue_detail: { title: "📘 Vue3 实战项目记录", content: `<p>项目：个人博客系统 + 组件库。正在学习组合式API、Pinia状态管理、Vue Router。已完成登录注册模块和文章列表页面。</p>` },
+        crop_detail: { title: "🎬 剪辑进阶心得", content: `<p>从基础剪辑到掌握关键帧、蒙版、调色。尝试制作不同风格的视频，最近在研究pr的转场特效和音频处理。</p>` }
+    };
+
+    // 交互逻辑
+    let savedScrollPosition = 0;
+    const modulesArea = document.getElementById('modulesArea');
+    const detailViewDiv = document.getElementById('detailView');
+    const detailTitleSpan = document.getElementById('detailTitle');
+    const detailContentDiv = document.getElementById('detailContent');
+    const backBtn = document.getElementById('backBtn');
+    const menuBtns = document.querySelectorAll('.menu-btn');
+    const moduleMap = { about: 'featured-3', study: 'moduleStudy', hobby: 'moduleHobby', tools: 'moduleTools', goals: 'moduleGoals' };
+
+    function showModules() { modulesArea.classList.remove('hidden'); detailViewDiv.classList.add('hidden'); menuBtns.forEach(btn => btn.classList.remove('active')); window.scrollTo(0, savedScrollPosition); }
+    function showDetail(detailId) { savedScrollPosition = window.pageYOffset || document.documentElement.scrollTop; const data = detailsData[detailId]; if (!data) { detailTitleSpan.innerText = '内容未找到'; detailContentDiv.innerHTML = '<p>✨ 内容准备中，请稍后再试~</p>'; } else { detailTitleSpan.innerText = data.title; detailContentDiv.innerHTML = data.content; } modulesArea.classList.add('hidden'); detailViewDiv.classList.remove('hidden'); detailViewDiv.scrollIntoView({ behavior: 'smooth' }); }
+    document.body.addEventListener('click', (e) => { const link = e.target.closest('.link-btn'); if (link && link.dataset.detail) { e.preventDefault(); showDetail(link.dataset.detail); } });
+    backBtn.addEventListener('click', showModules);
+    menuBtns.forEach(btn => { btn.addEventListener('click', () => { const moduleType = btn.dataset.module; if (!detailViewDiv.classList.contains('hidden')) showModules(); const targetModule = document.getElementById(moduleMap[moduleType]); if (targetModule) { targetModule.scrollIntoView({ behavior: 'smooth', block: 'center' }); targetModule.style.boxShadow = '0 0 0 3px #c4a27a, 0 5px 18px rgba(0,0,0,0.1)'; setTimeout(() => targetModule.style.boxShadow = '', 600); } menuBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); }); });
+    function openModal(title, content) { alert(title + "\n\n" + content); }
+    showModules();
+</script>
+</body>
+</html>
